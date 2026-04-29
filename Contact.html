@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>School</h1>
+         <div class="menu-btn"id="menuBtn">
+            <span></span>
+            <span></span>
+            <span></span>
+         </div>
+         <nav class="sidebar" id="sidebar">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="Aboutschool.html">About School</a></li>
+                <li><a href="Admission.html">Admissions</a></li>
+                <li><a href="Galary.html">Gallery</a></li>
+                <li><a href="Contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="contact-section">
+        <div class="contact-container">
+            <h2>Admission Inquiry Form</h2>
+            <p>Please fill out the form below to inquire about admission or register your child.</p>
+
+            <form class="contact-form" method="POST" action="#">
+                <div class="form-group">
+                    <label for="studentName">Student Name *</label>
+                    <input type="text" id="studentName" name="studentName" placeholder="Enter student's full name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="fatherName">Father's Name *</label>
+                    <input type="text" id="fatherName" name="fatherName" placeholder="Enter father's name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="motherName">Mother's Name *</label>
+                    <input type="text" id="motherName" name="motherName" placeholder="Enter mother's name" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" placeholder="Enter phone number" pattern="[0-9]{10}" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="Enter email (optional)">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Address *</label>
+                    <textarea id="address" name="address" placeholder="Enter complete address" rows="3" required></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="classAdmission">Class for Admission *</label>
+                        <select id="classAdmission" name="classAdmission" required>
+                            <option value="">-- Select Class --</option>
+                            <option value="Nursery">Nursery</option>
+                            <option value="Kindergarten">Kindergarten</option>
+                            <option value="Class 1">Class 1</option>
+                            <option value="Class 2">Class 2</option>
+                            <option value="Class 3">Class 3</option>
+                            <option value="Class 4">Class 4</option>
+                            <option value="Class 5">Class 5</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Gender *</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="gender" value="Male" required> Male
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="gender" value="Female" required> Female
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Inquiry</button>
+                <button type="reset" class="reset-btn">Clear Form</button>
+            </form>
+        </div>
+    </main>
+<!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2>Contact Us</h2>
+        <p>Email: justpractice.123@gmail.com</p>
+        <p>Phone: 945423456789</p>
+    </section>
+
+    <footer>
+        <p>© 2026 School. All rights reserved.</p>
+    </footer>
+     <script src="script.js"></script>   
+</body>
+</html>
