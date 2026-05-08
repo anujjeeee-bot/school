@@ -1,25 +1,100 @@
 const btn = document.getElementById("menuBtn");
 const sidebar = document.getElementById("sidebar");
-const sidebarLinks = sidebar.querySelectorAll("a");
 
-const toggleSidebar = () => {
-  btn.classList.toggle("active");
-  sidebar.classList.toggle("active");
+// Sidebar toggle (guarded so pages never crash)
+if (btn && sidebar) {
+  const sidebarLinks = sidebar.querySelectorAll("a");
+
+  const toggleSidebar = () => {
+    btn.classList.toggle("active");
+    sidebar.classList.toggle("active");
+  };
+
+  btn.addEventListener("click", toggleSidebar);
+
+  sidebarLinks.forEach(link => {
+    link.addEventListener("click", () => {
+      btn.classList.remove("active");
+      sidebar.classList.remove("active");
+    });
+  });
+
+  document.addEventListener("click", (event) => {
+    const clickedOutsideSidebar = !sidebar.contains(event.target) && !btn.contains(event.target);
+    if (sidebar.classList.contains("active") && clickedOutsideSidebar) {
+      btn.classList.remove("active");
+      sidebar.classList.remove("active");
+    }
+  });
+}
+
+
+/* Scroll Animation with Intersection Observer */
+const observerOptions = {
+  threshold: 0.1,
+  rootMargin: "0px 0px -100px 0px"
 };
 
-btn.addEventListener("click", toggleSidebar);
-
-sidebarLinks.forEach(link => {
-  link.addEventListener("click", () => {
-    btn.classList.remove("active");
-    sidebar.classList.remove("active");
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("in-view");
+      observer.unobserve(entry.target);
+    }
   });
+}, observerOptions);
+
+// Observe all elements with scroll animation classes
+document.querySelectorAll(".scroll-animate, .scroll-zoom").forEach(el => {
+  observer.observe(el);
 });
 
-document.addEventListener("click", (event) => {
-  const clickedOutsideSidebar = !sidebar.contains(event.target) && !btn.contains(event.target);
-  if (sidebar.classList.contains("active") && clickedOutsideSidebar) {
-    btn.classList.remove("active");
-    sidebar.classList.remove("active");
-  }
-});
+/* Testimonials Carousel */
+const testimonialCarousel = document.querySelector('.testimonial-carousel');
+const testimonialDots = document.getElementById('testimonialDots');
+const testimonialSlides = document.querySelectorAll('.testimonial-slide');
+
+if (testimonialCarousel && testimonialSlides.length > 0) {
+  // Create dots
+  testimonialSlides.forEach((slide, index) => {
+    const dot = document.createElement('div');
+    dot.className = 'carousel-dot';
+    if (index === 0) dot.classList.add('active');
+    dot.addEventListener('click', () => {
+      testimonialCarousel.scrollLeft = slide.offsetLeft - testimonialCarousel.offsetLeft;
+      updateActiveDot();
+    });
+    testimonialDots.appendChild(dot);
+  });
+
+  // Update active dot on scroll (use positions relative to scroll container)
+  const updateActiveDot = () => {
+    const dots = document.querySelectorAll('.carousel-dot');
+    dots.forEach(dot => dot.classList.remove('active'));
+
+    if (!testimonialSlides.length) return;
+
+    const firstSlideOffset = testimonialSlides[0].offsetLeft;
+
+    let closestIndex = 0;
+    let closestDistance = Infinity;
+
+    testimonialSlides.forEach((slide, index) => {
+      const slideLeft = slide.offsetLeft - firstSlideOffset;
+      const viewportLeft = testimonialCarousel.scrollLeft;
+      const distance = Math.abs(slideLeft - viewportLeft);
+
+      if (distance < closestDistance) {
+        closestDistance = distance;
+        closestIndex = index;
+      }
+    });
+
+    if (dots[closestIndex]) dots[closestIndex].classList.add('active');
+  };
+
+
+  testimonialCarousel.addEventListener('scroll', () => {
+    updateActiveDot();
+  });
+}
