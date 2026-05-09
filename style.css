@@ -131,6 +131,10 @@ section,
   padding: 0 20px;
 }
 
+[id] {
+  scroll-margin-top: 120px;
+}
+
 header {
   display: flex;
   justify-content: space-between;
@@ -268,6 +272,7 @@ header h1 {
   color: white;
   text-decoration: none;
   font-size: 18px;
+  text-align: center;
 }
 
 /* Show sidebar */
@@ -1838,6 +1843,7 @@ header h1 {
   overflow: hidden;
   border-radius: 12px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  aspect-ratio: 4 / 3;
 }
 
 .gallery-preview img {
@@ -1872,6 +1878,32 @@ header h1 {
 
 .gallery-preview-item:hover .gallery-preview-overlay {
   opacity: 1;
+}
+
+@media (max-width: 600px) {
+  .gallery-preview {
+    padding: 32px 14px;
+  }
+
+  .gallery-preview h2 {
+    font-size: 28px;
+    margin-bottom: 18px;
+  }
+
+  .gallery-preview .images {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .gallery-preview-item {
+    aspect-ratio: 4 / 3;
+    border-radius: 8px;
+  }
+
+  .gallery-preview-text {
+    font-size: 15px;
+  }
 }
 
 .view-more {
@@ -2028,18 +2060,24 @@ header {
   max-width: none;
   width: 100%;
   display: flex;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
-  gap: 40px;
+  gap: 12px;
+  padding: 16px 20px 12px;
+  border-bottom: 1px solid #e5e7eb;
 }
 
 header .header-content {
-  width: auto;
+  width: 100%;
   flex: 0 0 auto;
+  justify-content: center;
 }
 
 header h1 {
   margin: 0;
   white-space: nowrap;
+  text-align: center;
 }
 
 .menu-btn {
@@ -2056,25 +2094,33 @@ header h1 {
   transition: none;
 }
 
-.sidebar ul {
+.sidebar > ul {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 8px;
 }
 
-.sidebar ul li {
+.sidebar > ul > li {
   padding: 0;
+  position: relative;
 }
 
 .sidebar ul li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 8px 12px;
   color: var(--text-dark);
   font-size: 16px;
   font-weight: 600;
   position: relative;
+  border-radius: 6px;
+  transition: color 0.2s ease, background 0.2s ease;
 }
 
 .sidebar ul li a:hover {
   color: var(--primary-green);
+  background: #f0fdf4;
 }
 
 .sidebar ul li a::after {
@@ -2092,15 +2138,83 @@ header h1 {
   width: 100%;
 }
 
+.has-submenu > a {
+  padding-right: 26px;
+}
+
+.has-submenu > a::before {
+  content: "";
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-65%) rotate(45deg);
+}
+
+.submenu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  min-width: 210px;
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 8px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+.has-submenu:hover .submenu,
+.has-submenu:focus-within .submenu {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+.submenu li {
+  padding: 0;
+}
+
+.submenu li a {
+  display: block;
+  min-height: 0;
+  padding: 10px 12px;
+  color: var(--text-dark);
+  font-size: 15px;
+  border-radius: 6px;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.submenu li a:hover {
+  background: #f0fdf4;
+}
+
+.submenu li a::after,
+.submenu li a::before {
+  display: none;
+}
+
 @media (max-width: 768px) {
   header {
+    flex-direction: row;
     justify-content: space-between;
     align-items: center;
     padding: 15px 20px;
+    min-height: 68px;
   }
 
   header .header-content {
     width: 100%;
+    justify-content: space-between;
   }
 
   header h1 {
@@ -2110,41 +2224,126 @@ header h1 {
   .menu-btn {
     display: block;
     position: fixed;
-    top: 20px;
+    top: 18px;
     right: 20px;
+    width: 32px;
+    z-index: 1002;
+  }
+
+  .menu-btn.active span {
+    background: #ffffff;
   }
 
   .sidebar {
     position: fixed;
     top: 0;
     right: -100%;
-    width: 100%;
-    max-width: 100%;
+    width: min(86vw, 340px);
+    max-width: 340px;
     height: 100%;
-    padding-top: 80px;
-    background: #111;
-    transition: right 0.4s ease;
+    padding: 86px 18px 28px;
+    background: #111827;
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: -18px 0 40px rgba(15, 23, 42, 0.28);
+    overflow-y: auto;
+    transition: right 0.35s ease;
   }
 
   .sidebar.active {
     right: 0;
   }
 
-  .sidebar ul {
-    display: block;
+  .sidebar > ul {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
   }
 
-  .sidebar ul li {
-    padding: 15px 20px;
+  .sidebar > ul > li {
+    padding: 0;
   }
 
   .sidebar ul li a {
+    display: flex;
+    width: fit-content;
+    min-height: 46px;
+    align-items: center;
+    padding: 12px 14px;
     color: white;
-    font-size: 18px;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 8px;
+  }
+
+  .sidebar > ul > li > a:hover,
+  .has-submenu.submenu-open > a {
+    color: #ffffff;
+    background: rgba(46, 204, 113, 0.16);
   }
 
   .sidebar ul li a::after {
     display: none;
+  }
+
+  .has-submenu > a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-right: 0;
+  }
+
+  .has-submenu > a::before {
+    display: none;
+    position: static;
+    flex: 0 0 auto;
+    margin-left: 12px;
+    transform: rotate(45deg);
+    transition: transform 0.2s ease;
+  }
+
+  .has-submenu.submenu-open > a::before {
+    transform: rotate(225deg);
+  }
+
+  .submenu {
+    display: none;
+    position: static;
+    min-width: 0;
+    max-height: 0;
+    margin: 0;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.1);
+    border: 0;
+    border-radius: 8px;
+    box-shadow: none;
+    opacity: 0;
+    visibility: hidden;
+    overflow: hidden;
+    transform: none;
+    transition: max-height 0.25s ease, margin-top 0.25s ease, opacity 0.2s ease, visibility 0.2s ease;
+  }
+
+  .has-submenu.submenu-open .submenu {
+    max-height: 240px;
+    margin: 8px 0 4px 0;
+    padding: 8px 0;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .submenu li a {
+    min-height: 38px;
+    color: #cbd5e1;
+    font-size: 15px;
+    font-weight: 500;
+    padding: 9px 12px;
+    text-align: center;
+  }
+
+  .submenu li a:hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.08);
   }
 }
 

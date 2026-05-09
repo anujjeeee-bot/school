@@ -4,6 +4,8 @@ const sidebar = document.getElementById("sidebar");
 // Sidebar toggle (guarded so pages never crash)
 if (btn && sidebar) {
   const sidebarLinks = sidebar.querySelectorAll("a");
+  const submenuParents = sidebar.querySelectorAll(".has-submenu");
+  const isMobileMenu = () => window.matchMedia("(max-width: 768px)").matches;
 
   const toggleSidebar = () => {
     btn.classList.toggle("active");
@@ -13,9 +15,19 @@ if (btn && sidebar) {
   btn.addEventListener("click", toggleSidebar);
 
   sidebarLinks.forEach(link => {
-    link.addEventListener("click", () => {
+    link.addEventListener("click", (event) => {
+      const parentItem = link.parentElement;
+      const opensSubmenu = parentItem && parentItem.classList.contains("has-submenu");
+
+      if (opensSubmenu && isMobileMenu()) {
+        event.preventDefault();
+        parentItem.classList.toggle("submenu-open");
+        return;
+      }
+
       btn.classList.remove("active");
       sidebar.classList.remove("active");
+      submenuParents.forEach(item => item.classList.remove("submenu-open"));
     });
   });
 
@@ -24,6 +36,7 @@ if (btn && sidebar) {
     if (sidebar.classList.contains("active") && clickedOutsideSidebar) {
       btn.classList.remove("active");
       sidebar.classList.remove("active");
+      submenuParents.forEach(item => item.classList.remove("submenu-open"));
     }
   });
 }

@@ -14,18 +14,41 @@
     </a>
     
     <header>
-        <h1>School</h1>
-         <div class="menu-btn"id="menuBtn">
-            <span></span>
-            <span></span>
-            <span></span>
-         </div>
-         <nav class="sidebar" id="sidebar">
+        <div class="header-content">
+            <h1>School</h1>
+            <div class="menu-btn" id="menuBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+        <nav class="sidebar" id="sidebar">
             <ul>
                 <li><a href="index.html">Home</a></li>
-                <li><a href="Aboutschool.html">About School</a></li>
-                <li><a href="Admission.html">Admissions</a></li>
-                <li><a href="Galary.html">Gallery</a></li>
+                <li class="has-submenu">
+                    <a href="Aboutschool.html">About School</a>
+                    <ul class="submenu">
+                        <li><a href="Aboutschool.html#principal">Principal</a></li>
+                        <li><a href="Aboutschool.html#mission">Mission</a></li>
+                        <li><a href="Aboutschool.html#staffs">Staffs</a></li>
+                    </ul>
+                </li>
+                <li class="has-submenu">
+                    <a href="Admission.html">Admissions</a>
+                    <ul class="submenu">
+                        <li><a href="Admission.html#admission-procedure">Admission Procedure</a></li>
+                        <li><a href="Admission.html#uniform">Uniform</a></li>
+                    </ul>
+                </li>
+                <li class="has-submenu">
+                    <a href="Galary.html">Gallery</a>
+                    <ul class="submenu">
+                        <li><a href="Galary.html#events">Events</a></li>
+                        <li><a href="Galary.html#achievements">Achievements</a></li>
+                        <li><a href="Galary.html#tours">Tours</a></li>
+                        <li><a href="Galary.html#albums">Albums</a></li>
+                    </ul>
+                </li>
                 <li><a href="Contact.html">Contact</a></li>
             </ul>
         </nav>
@@ -37,7 +60,7 @@
             <p>Join our community of learners. We are excited to welcome new students who are eager to grow, learn, and succeed.</p>
         </section>
 
-        <section class="admission-process">
+        <section class="admission-process" id="admission-procedure">
             <h3>Admission Process</h3>
             <div class="process-steps">
                 <div class="step">
@@ -76,6 +99,11 @@
             <div class="admission-assurance">
                 <h3>Our Teaching Promise</h3>
                 <p>We promise quality teaching from experienced teachers who focus on strong basics, reading, math, creativity, and character development. Every child receives personal attention, positive guidance, and a respectful learning atmosphere.</p>
+            </div>
+
+            <div class="admission-assurance" id="uniform">
+                <h3>Uniform</h3>
+                <p>Students are expected to wear the prescribed school uniform neatly on all working days. Detailed uniform guidance is shared with parents during admission confirmation.</p>
             </div>
 
             <div class="admission-deadline">

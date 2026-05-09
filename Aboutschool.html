@@ -13,18 +13,41 @@
         💬
     </a>
     <header>
-        <h1>School</h1>
-         <div class="menu-btn"id="menuBtn">
-            <span></span>
-            <span></span>
-            <span></span>
-         </div>
-         <nav class="sidebar" id="sidebar">
+        <div class="header-content">
+            <h1>School</h1>
+            <div class="menu-btn" id="menuBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+        <nav class="sidebar" id="sidebar">
             <ul>
                 <li><a href="index.html">Home</a></li>
-                <li><a href="Aboutschool.html">About School</a></li>
-                <li><a href="Admission.html">Admissions</a></li>
-                <li><a href="Galary.html">Gallery</a></li>
+                <li class="has-submenu">
+                    <a href="Aboutschool.html">About School</a>
+                    <ul class="submenu">
+                        <li><a href="Aboutschool.html#principal">Principal</a></li>
+                        <li><a href="Aboutschool.html#mission">Mission</a></li>
+                        <li><a href="Aboutschool.html#staffs">Staffs</a></li>
+                    </ul>
+                </li>
+                <li class="has-submenu">
+                    <a href="Admission.html">Admissions</a>
+                    <ul class="submenu">
+                        <li><a href="Admission.html#admission-procedure">Admission Procedure</a></li>
+                        <li><a href="Admission.html#uniform">Uniform</a></li>
+                    </ul>
+                </li>
+                <li class="has-submenu">
+                    <a href="Galary.html">Gallery</a>
+                    <ul class="submenu">
+                        <li><a href="Galary.html#events">Events</a></li>
+                        <li><a href="Galary.html#achievements">Achievements</a></li>
+                        <li><a href="Galary.html#tours">Tours</a></li>
+                        <li><a href="Galary.html#albums">Albums</a></li>
+                    </ul>
+                </li>
                 <li><a href="Contact.html">Contact</a></li>
             </ul>
         </nav>
@@ -43,10 +66,10 @@
             <h3>Vision</h3>
             <p>To be a leading educational institution that inspires students to excel academically, develop strong moral values, and contribute positively to society.</p>
 
-            <h3>Mission</h3>
+            <h3 id="mission">Mission</h3>
             <p>Our mission is to provide quality education through experienced teachers, engaging learning experiences, and a supportive environment that fosters creativity, critical thinking, and lifelong learning.</p>
 
-            <div class="about-cards">
+            <div class="about-cards" id="staffs">
                 <div class="about-card">
                     <h3>Academic Excellence</h3>
                     <p>We offer a comprehensive curriculum that meets high educational standards and prepares students for future challenges.</p>
@@ -64,7 +87,7 @@
             <h3>Leadership</h3>
             <div class="leadership">
                 <div class="leader">
-                    <h4>Principal</h4>
+                    <h4 id="principal">Principal</h4>
                     <p>Our principal leads with vision and dedication, ensuring that our school remains a place of excellence and innovation.</p>
                 </div>
             </div>
