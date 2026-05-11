@@ -208,7 +208,43 @@ header h1 {
   }
 }
 
-/*3lines for the toggle btn*/
+/* Mobile Sidebar (default visible on mobile via media query) */
+.sidebar {
+  position: fixed;
+  top: 0;
+  right: -250px;
+  width: 250px;
+  max-width: 90%;
+  height: 100%;
+  background: #111;
+  padding-top: 60px;
+  transition: right 0.4s ease;
+  z-index: 1000;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar ul li {
+  padding: 15px 20px;
+}
+
+.sidebar ul li a {
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+  text-align: center;
+}
+
+/* Show sidebar when active */
+.sidebar.active {
+  right: 0;
+}
+
+/* Hamburger menu button - hidden by default on desktop */
 .menu-btn {
   width: 35px;
   cursor: pointer;
@@ -216,6 +252,7 @@ header h1 {
   top: 20px;
   right: 20px;
   z-index: 1001;
+  display: none; /* Hidden on desktop by default */
 }
 
 .menu-btn span {
@@ -2080,127 +2117,126 @@ header h1 {
   text-align: center;
 }
 
-.menu-btn {
-  display: none;
-}
+/* Desktop Sidebar */
+@media (min-width: 769px) {
+  .sidebar {
+    position: static;
+    width: auto;
+    max-width: none;
+    height: auto;
+    padding-top: 0;
+    background: transparent;
+    transition: none;
+  }
 
-.sidebar {
-  position: static;
-  width: auto;
-  max-width: none;
-  height: auto;
-  padding-top: 0;
-  background: transparent;
-  transition: none;
-}
+  .sidebar > ul {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
 
-.sidebar > ul {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
+  .sidebar > ul > li {
+    padding: 0;
+    position: relative;
+  }
 
-.sidebar > ul > li {
-  padding: 0;
-  position: relative;
-}
+  .sidebar ul li a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
+    padding: 8px 12px;
+    color: var(--text-dark);
+    font-size: 16px;
+    font-weight: 600;
+    position: relative;
+    border-radius: 6px;
+    transition: color 0.2s ease, background 0.2s ease;
+  }
 
-.sidebar ul li a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 38px;
-  padding: 8px 12px;
-  color: var(--text-dark);
-  font-size: 16px;
-  font-weight: 600;
-  position: relative;
-  border-radius: 6px;
-  transition: color 0.2s ease, background 0.2s ease;
-}
+  .sidebar ul li a:hover {
+    color: var(--primary-green);
+    background: #f0fdf4;
+  }
 
-.sidebar ul li a:hover {
-  color: var(--primary-green);
-  background: #f0fdf4;
-}
+  .sidebar ul li a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    background: var(--primary-green);
+    transition: width 0.3s ease;
+  }
 
-.sidebar ul li a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -6px;
-  width: 0;
-  height: 2px;
-  background: var(--primary-green);
-  transition: width 0.3s ease;
-}
+  .sidebar ul li a:hover::after {
+    width: 100%;
+  }
 
-.sidebar ul li a:hover::after {
-  width: 100%;
-}
+  .has-submenu > a {
+    padding-right: 26px;
+  }
 
-.has-submenu > a {
-  padding-right: 26px;
-}
+  .has-submenu > a::before {
+    content: "";
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    width: 6px;
+    height: 6px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: translateY(-65%) rotate(45deg);
+  }
 
-.has-submenu > a::before {
-  content: "";
-  position: absolute;
-  right: 12px;
-  top: 50%;
-  width: 6px;
-  height: 6px;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  transform: translateY(-65%) rotate(45deg);
-}
+  .submenu {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    min-width: 210px;
+    list-style: none;
+    margin: 0;
+    padding: 8px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14);
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 8px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  }
 
-.submenu {
-  position: absolute;
-  top: 100%;
-  left: 50%;
-  min-width: 210px;
-  list-style: none;
-  margin: 0;
-  padding: 8px;
-  background: #ffffff;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
-  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.14);
-  opacity: 0;
-  visibility: hidden;
-  transform: translate(-50%, 8px);
-  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
-}
+  .has-submenu:hover .submenu,
+  .has-submenu:focus-within .submenu {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+  }
 
-.has-submenu:hover .submenu,
-.has-submenu:focus-within .submenu {
-  opacity: 1;
-  visibility: visible;
-  transform: translate(-50%, 0);
-}
+  .submenu li {
+    padding: 0;
+  }
 
-.submenu li {
-  padding: 0;
-}
+  .submenu li a {
+    display: block;
+    min-height: 0;
+    padding: 10px 12px;
+    color: var(--text-dark);
+    font-size: 15px;
+    border-radius: 6px;
+    white-space: nowrap;
+    text-align: center;
+  }
 
-.submenu li a {
-  display: block;
-  min-height: 0;
-  padding: 10px 12px;
-  color: var(--text-dark);
-  font-size: 15px;
-  border-radius: 6px;
-  white-space: nowrap;
-  text-align: center;
-}
+  .submenu li a:hover {
+    background: #f0fdf4;
+  }
 
-.submenu li a:hover {
-  background: #f0fdf4;
-}
-
-.submenu li a::after,
-.submenu li a::before {
-  display: none;
+  .submenu li a::after,
+  .submenu li a::before {
+    display: none;
+  }
 }
 
 @media (max-width: 768px) {
@@ -2221,8 +2257,8 @@ header h1 {
     margin-bottom: 0;
   }
 
-  .menu-btn {
-    display: block;
+   .menu-btn {
+    display: block !important;
     position: fixed;
     top: 18px;
     right: 20px;
